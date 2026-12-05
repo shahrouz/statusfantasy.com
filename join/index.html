@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+  The invite page (Open item 219, O3; screen 02 of Figma "Sign-Up – Onboarding", page
+  "Onboarding v4 · Light and Dark"). The link is statusfantasy.com/join/#i=<code>&from=<name>:
+  everything after the "#" stays in the browser (it never reaches GitHub), and "Open your
+  invite" hands the code to the Status app (statusfantasy://join?invite=<code>), which gives
+  it to the server once the friend has signed in. Single use; the server keeps who used it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Your invite to Status</title>
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #f4f4f6;
+    --glow: rgba(48, 217, 136, 0.40);
+    --ink: #111014;
+    --primary-bg: #1c1a22; --primary-ink: #ffffff;
+    --secondary-line: rgba(17, 16, 20, 0.72); --secondary-ink: #111014;
+    --foot-bg: rgba(17, 16, 20, 0.08); --foot-ink: rgba(17, 16, 20, 0.72);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #101012;
+      --glow: rgba(16, 120, 80, 0.40);
+      --ink: #ffffff;
+      --primary-bg: #e8e8ea; --primary-ink: #111014;
+      --secondary-line: rgba(255, 255, 255, 0.56); --secondary-ink: #ffffff;
+      --foot-bg: rgba(255, 255, 255, 0.16); --foot-ink: rgba(255, 255, 255, 0.72);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(120% 64% at 50% 32%, var(--glow), transparent 72%), var(--page);
+    color: var(--ink);
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  main { width: 100%; max-width: 354px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .ticket {
+    position: relative; border-radius: 48px; overflow: hidden; color: #ffffff;
+    aspect-ratio: 354 / 520;
+    background: linear-gradient(180deg, #0f7a52 0%, #0b5a3e 32%, #071c16 64%, #000000 100%);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .caps { font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-stretch: 112%; }
+  .top { display: flex; justify-content: space-between; gap: 16px; }
+  #from { min-width: 0; overflow-wrap: anywhere; }
+  .middle { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 32px; }
+  .small-word { font-weight: 800; font-size: clamp(24px, 8vw, 32px); line-height: 1; text-transform: uppercase; font-stretch: 100%; opacity: 0.88; margin: 0 0 8px; }
+  .big-word { font-weight: 900; font-size: clamp(56px, 20vw, 80px); line-height: 0.88; text-transform: uppercase; font-stretch: 100%; margin: 0 0 16px; }
+  .tear { position: relative; border-top: 1.5px dashed rgba(255, 255, 255, 0.72); margin: 0 -24px; }
+  .tear::before, .tear::after { content: ""; position: absolute; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: #000000; }
+  .tear::before { left: -12px; } .tear::after { right: -12px; }
+  .stub { text-align: center; padding-top: 24px; }
+  .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .button {
+    display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 28px;
+    font-size: 17px; text-decoration: none; text-align: center; padding: 8px 24px;
+  }
+  .primary { background: var(--primary-bg); color: var(--primary-ink); }
+  .secondary { border: 1.5px solid var(--secondary-line); color: var(--secondary-ink); }
+  .button[aria-disabled="true"] { opacity: 0.56; pointer-events: none; }
+  .note { font-size: 15px; line-height: 1.4; text-align: center; margin: 0; color: var(--foot-ink); }
+  footer { margin-top: auto; padding-top: 24px; width: 100%; max-width: 354px; }
+  footer a { display: block; text-align: center; border-radius: 24px; padding: 16px; background: var(--foot-bg); color: var(--foot-ink); font-size: 15px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <section class="ticket" aria-label="Your invite">
+    <div class="top caps"><span id="from">From a friend</span><span>One use</span></div>
+    <div class="middle">
+      <p class="small-word">Your invite</p>
+      <h1 class="big-word">Admit<br>one</h1>
+      <p class="caps" style="margin:0">For your fantasy leagues</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+    <div class="stub caps">iPhone only · Works once</div>
+  </section>
+  <div class="steps">
+    <a class="button primary" id="get" aria-disabled="true">1 · Get Status from TestFlight</a>
+    <a class="button secondary" id="open" aria-disabled="true">2 · Then open your invite</a>
+    <p class="note" id="note"></p>
+  </div>
+</main>
+<footer><a href="/">statusfantasy.com</a></footer>
+<script>
+  // Status's TestFlight link, once Status opens to friends (empty until then).
+  const testFlight = "";
+  const fields = new URLSearchParams(location.hash.slice(1));
+  const code = (fields.get("i") || "").trim().toLowerCase();
+  const from = (fields.get("from") || "").trim().slice(0, 40);
+  if (from) document.getElementById("from").textContent = "From " + from;
+  const get = document.getElementById("get"), open = document.getElementById("open"), note = document.getElementById("note");
+  if (testFlight) { get.href = testFlight; get.removeAttribute("aria-disabled"); }
+  if (/^[a-z2-9]{3}(-[a-z2-9]{3}){3}$/.test(code)) {
+    open.href = "statusfantasy://join?invite=" + encodeURIComponent(code);
+    open.removeAttribute("aria-disabled");
+    if (!testFlight) note.textContent = "Status isn't open to friends yet. Keep this link: it works once it is.";
+  } else {
+    note.textContent = "This link is missing its invite. Ask whoever sent it for a new one.";
+  }
+</script>
+</body>
+</html>
