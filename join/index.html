@@ -101,12 +101,13 @@
   const testFlight = "";
   const fields = new URLSearchParams(location.hash.slice(1));
   const code = (fields.get("i") || "").trim().toLowerCase();
-  const from = (fields.get("from") || "").trim().slice(0, 40);
+  // (By characters, not halves of an emoji: a half would break the link below.)
+  const from = Array.from((fields.get("from") || "").trim()).slice(0, 40).join("");
   if (from) document.getElementById("from").textContent = "From " + from;
   const get = document.getElementById("get"), open = document.getElementById("open"), note = document.getElementById("note");
   if (testFlight) { get.href = testFlight; get.removeAttribute("aria-disabled"); }
   if (/^[a-z2-9]{3}(-[a-z2-9]{3}){3}$/.test(code)) {
-    open.href = "statusfantasy://join?invite=" + encodeURIComponent(code);
+    open.href = "statusfantasy://join?invite=" + encodeURIComponent(code) + (from ? "&from=" + encodeURIComponent(from) : "");
     open.removeAttribute("aria-disabled");
     if (!testFlight) note.textContent = "Status isn't open to friends yet. Keep this link: it works once it is.";
   } else {
