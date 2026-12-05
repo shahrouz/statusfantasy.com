@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  Yahoo's return address for Status (Open item 219, O4): after "Agree", Yahoo sends the
+  person here with ?code=…&state=…. This page keeps nothing and sends nothing anywhere: it
+  hands both straight back to the Status app (statusfantasy://yahoo?code=…&state=…), which
+  gives them to the server; the server alone trades the code for the sign-in, with the
+  app's secret. The code works once, for minutes, and only with that secret.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Back to Status</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --page: #f4f4f6; --ink: #111014; --ink-2: rgba(17, 16, 20, 0.72); --button: #1c1a22; --button-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #101012; --ink: #ffffff; --ink-2: rgba(255, 255, 255, 0.72); --button: #e8e8ea; --button-ink: #111014; }
+  }
+  html, body { margin: 0; min-height: 100%; background: var(--page); color: var(--ink); }
+  body {
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh;
+    padding: 24px; box-sizing: border-box; text-align: center;
+  }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  p { margin: 0 0 32px; color: var(--ink-2); max-width: 354px; }
+  a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px;
+    border-radius: 28px; background: var(--button); color: var(--button-ink); text-decoration: none; }
+</style>
+</head>
+<body>
+  <h1 id="title">Back to Status</h1>
+  <p id="said">Yahoo said yes. Status takes it from here.</p>
+  <a class="button" id="back" href="statusfantasy://yahoo">Open Status</a>
+<script>
+  const asked = new URLSearchParams(location.search);
+  const back = new URLSearchParams();
+  for (const name of ["code", "state", "error", "error_description"]) {
+    const value = asked.get(name);
+    if (value) back.set(name, value.slice(0, 512));
+  }
+  // (Nothing kept in the address bar or the history once it's handed back.)
+  history.replaceState(null, "", location.pathname);
+  const link = "statusfantasy://yahoo?" + back.toString();
+  document.getElementById("back").href = link;
+  if (asked.get("error")) {
+    document.getElementById("title").textContent = "Yahoo didn't connect";
+    document.getElementById("said").textContent = "Open Status to try again.";
+  }
+  location.replace(link);
+</script>
+</body>
+</html>
