@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status: privacy</title>
+<meta name="description" content="What Status keeps, why, who it goes to, and how to delete it.">
+<link rel="icon" href="../icon.png">
+<style>
+  :root {
+    --paper: #080808;
+    --card: #181818;
+    --line: #282828;
+    --ink: #ffffff;
+    --ink-2: rgba(255, 255, 255, 0.72);
+    --ink-3: rgba(255, 255, 255, 0.48);
+    --green: #30d988;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 96px 24px 64px; }
+  .icon { width: 96px; height: 96px; border-radius: 24px; display: block; }
+  h1 {
+    font: 800 56px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.02em;
+    margin: 32px 0 16px;
+  }
+  .lede { font-size: 24px; line-height: 1.4; color: var(--ink-2); margin: 0 0 64px; }
+  h2 {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3); margin: 0 0 16px;
+  }
+  section { margin: 0 0 56px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .item { background: var(--card); border-radius: 16px; padding: 24px; }
+  .item strong { display: block; font-size: 20px; margin-bottom: 8px; }
+  .item span { color: var(--ink-2); }
+  .item .num { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
+  p { margin: 0 0 16px; color: var(--ink-2); }
+  p strong { color: var(--ink); }
+  ul { margin: 0; padding-left: 20px; color: var(--ink-2); }
+  li { margin: 0 0 8px; }
+  a { color: var(--ink); }
+  footer {
+    border-top: 1px solid var(--line); margin-top: 72px; padding-top: 24px;
+    font-size: 14px; color: var(--ink-3);
+  }
+  footer p { color: var(--ink-3); margin: 0 0 8px; }
+  @media (max-width: 560px) {
+    main { padding-top: 64px; }
+    h1 { font-size: 56px; }
+    .lede { font-size: 20px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a href="../"><img class="icon" src="../icon.png" alt="The Status app icon"></a>
+  <h1>Privacy</h1>
+  <p class="lede">What Status keeps, why, who it goes to, and how to delete it. Updated December 10, 2026.</p>
+
+  <section>
+    <h2>In short</h2>
+    <ul>
+      <li>Status keeps only what it needs to show you your own Yahoo Fantasy leagues.</li>
+      <li>Nothing is sold, and there are no ads and no tracking or analytics.</li>
+      <li>You can delete your account from the app at any time, and everything that's yours goes with it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What Status keeps</h2>
+    <ul>
+      <li><strong>Your account:</strong> how you sign in (Apple, Google, or an email address and password, kept only as a one-way hash), your name if you give one, and the names of your signed-in devices.</li>
+      <li><strong>Your Yahoo connection:</strong> the permission you give Status to read your Yahoo Fantasy leagues, kept sealed on Status's server. Status reads, it never changes anything on Yahoo.</li>
+      <li><strong>Your leagues:</strong> what Yahoo shows about them: teams, players, matchups, scores, standings and moves, so Status can show your week and season.</li>
+      <li><strong>Your phones:</strong> Apple's push tokens for alerts, widgets and Live Activities, and the alert settings and mutes you choose.</li>
+      <li><strong>Where you are in the app:</strong> your place in Live and which columns you've read, so every device opens where you left off.</li>
+      <li><strong>Server logs:</strong> short records of what the server did (for example, that an alert went out), kept up to 14 days to fix problems.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Who else sees any of it</h2>
+    <ul>
+      <li><strong>Yahoo</strong>, where your leagues come from, through Yahoo's official Fantasy API with your permission.</li>
+      <li><strong>Apple</strong> delivers alerts and Live Activities to your phone.</li>
+      <li><strong>Anthropic</strong> (Claude) writes the short morning column. To write it, it's sent the facts of your league's week: team and player names, scores and stats. Not your email, your account or your Yahoo sign-in.</li>
+      <li><strong>DigitalOcean</strong> hosts Status's server, in the United States.</li>
+    </ul>
+    <p>Game scores and schedules come from public sports sources, which are sent nothing about you. Nobody else gets anything, and nothing is sold.</p>
+  </section>
+
+  <section>
+    <h2>Deleting it</h2>
+    <p>In the app, You › Settings › Delete My Status Account removes your account, your Yahoo connection, your leagues as Status kept them, your phones and your settings. Nightly backups are kept for 14 days, so a deleted account is gone from those within two weeks. You can also disconnect Yahoo on its own, or ask by email and it will be done for you.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>Status is for people old enough to play Yahoo Fantasy, and isn't meant for children under 13.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions or a request to delete: <a href="mailto:shahrouzt@hotmail.com">shahrouzt@hotmail.com</a>. If this page changes, the date at the top changes with it.</p>
+  </section>
+
+  <footer>
+    <p>Fantasy data provided by Yahoo Fantasy.</p>
+    <p>Status is an independent app and isn't made, endorsed or sponsored by Yahoo.</p>
+  </footer>
+</main>
+</body>
+</html>
